@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{array,tabularx}
+\IfFileExists{cabin.sty}{\usepackage[condensed]{cabin}}{\renewcommand{\familydefault}{\sfdefault}}
+\title{CLAB: diseño del API REST\\GA-TL-03 SUM}
+\author{Byron Daniel Loor Mendoza}
+\date{}
+\begin{document}
+\maketitle
+\section{Decisiones de diseño}
+\subsection{Recursos y métodos HTTP}
+Organizo el contrato alrededor del recurso plural \texttt{reservas}, bajo el prefijo \texttt{/api/v1}. Utilizo GET para consultar, POST para crear, PUT para sustituir los datos editables y PATCH para cancelar mediante un cambio de estado. Conservo la reserva cancelada para mantener su historial. Los listados incorporan los parámetros \texttt{pagina} y \texttt{tamano}.
+\subsection{Códigos de estado}
+Distingo las consultas y modificaciones completadas (200) de las creaciones (201), que incluyen la ubicación del recurso en \texttt{Location}. Documento datos inválidos (400), autenticación ausente o inválida (401), acceso denegado (403), recursos inexistentes (404), conflictos de horario o estado (409) y fallos internos (500). Un listado vacío devuelve 200 con una colección vacía.
+\subsection{Formato de errores}
+Defino una estructura común con \texttt{codigo}, \texttt{mensaje}, \texttt{ruta} y \texttt{fechaHora}. Esta última incluye la zona horaria. Utilizo mensajes que permiten identificar el problema sin exponer detalles internos. Aplico Bearer JWT a las cinco operaciones; el identificador del solicitante procede del token.
+\section{Trazabilidad con los requisitos funcionales}
+\noindent\begin{tabularx}{\linewidth}{|l|l|X|}
+\hline
+\textbf{Método} & \textbf{Ruta} & \textbf{Requisito funcional} \\
+\hline
+GET & \texttt{/api/v1/reservas} & \\
+\hline
+POST & \texttt{/api/v1/reservas} & \\
+\hline
+GET & \texttt{/api/v1/reservas/\{id\}} & \\
+\hline
+PUT & \texttt{/api/v1/reservas/\{id\}} & \\
+\hline
+PATCH & \texttt{/api/v1/reservas/\{id\}} & \\
+\hline
+\end{tabularx}
+\section{Aportes}
+\noindent\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline
+\textbf{Integrante} & \textbf{Aporte} & \textbf{Evidencia en commits} \\
+\hline
+\end{tabularx}
+\section{Declaración de uso de inteligencia artificial}
+\end{document}

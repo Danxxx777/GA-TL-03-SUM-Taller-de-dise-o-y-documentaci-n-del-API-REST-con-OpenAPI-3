@@ -1,0 +1,692 @@
+openapi: 3.0.3
+info:
+  title: CLAB - API de Reservas
+  version: 0.1.0
+  description: Propuesta de contrato para gestionar reservas de laboratorios. El usuario
+    se identifica mediante JWT. Las operaciones y reglas se contrastarán con FORM-TL-02
+    antes de su implementación.
+servers:
+- url: http://localhost:8082
+  description: Desarrollo local propuesto
+security:
+- bearerAuth: []
+tags:
+- name: Reservas
+  description: Consulta y gestión de reservas de laboratorios.
+paths:
+  /api/v1/reservas:
+    get:
+      tags:
+      - Reservas
+      operationId: listarReservas
+      summary: Listar reservas
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaReservas'
+              example: &id013
+                contenido:
+                - &id001
+                  codLaboratorio: 1
+                  idPeriodo: 1
+                  idAsignatura: 12
+                  idTipoReserva: 1
+                  fechaReserva: '2026-12-04'
+                  horaInicio: 08:00:00
+                  horaFin: '10:00:00'
+                  motivo: Práctica de Aplicaciones Distribuidas
+                  numeroEstudiantes: 25
+                  descripcion: Diseño y validación de contratos REST.
+                  idReserva: 101
+                  idUsuario: 7
+                  estado: pendiente
+                pagina: 0
+                tamano: 10
+                totalElementos: 1
+                totalPaginas: 1
+        '400':
+          description: Los parámetros o los datos de la solicitud no son válidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Los parámetros o los datos de la solicitud no son válidos.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '401':
+          description: Se requiere un token Bearer válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Se requiere un token Bearer válido.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '403':
+          description: No tiene permiso para acceder a esta reserva.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para acceder a esta reserva.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '404':
+          description: No se encontró el recurso solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No se encontró el recurso solicitado.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '500':
+          description: No se pudo procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+      description: Listado paginado, ordenado por idReserva ascendente. Sin resultados
+        devuelve 200 con contenido vacío. El usuario autenticado consulta solo las
+        reservas que su rol le permite; un filtro de recurso inexistente puede producir
+        404.
+      parameters:
+      - name: pagina
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+        example: 0
+      - name: tamano
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+        example: 10
+      - name: codLaboratorio
+        in: query
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+        description: Filtra por un laboratorio existente.
+        example: 1
+    post:
+      tags:
+      - Reservas
+      operationId: crearReserva
+      summary: Crear una reserva
+      responses:
+        '201':
+          description: Reserva creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              example: *id001
+          headers:
+            Location:
+              description: URI de la reserva creada.
+              schema:
+                type: string
+              example: /api/v1/reservas/101
+        '400':
+          description: Los parámetros o los datos de la solicitud no son válidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Los parámetros o los datos de la solicitud no son válidos.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '401':
+          description: Se requiere un token Bearer válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Se requiere un token Bearer válido.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '403':
+          description: No tiene permiso para acceder a esta reserva.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para acceder a esta reserva.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '404':
+          description: No se encontró el recurso solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No se encontró el recurso solicitado.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '500':
+          description: No se pudo procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '409':
+          description: El horario se superpone con otra reserva o el estado impide
+            la operación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: CONFLICTO_RESERVA
+                mensaje: El horario se superpone con otra reserva o el estado impide
+                  la operación.
+                ruta: /api/v1/reservas
+                fechaHora: '2026-12-01T15:00:00-05:00'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaSolicitud'
+            example: &id002
+              codLaboratorio: 1
+              idPeriodo: 1
+              idAsignatura: 12
+              idTipoReserva: 1
+              fechaReserva: '2026-12-04'
+              horaInicio: 08:00:00
+              horaFin: '10:00:00'
+              motivo: Práctica de Aplicaciones Distribuidas
+              numeroEstudiantes: 25
+              descripcion: Diseño y validación de contratos REST.
+      description: Crea una reserva pendiente. La hora final debe ser posterior a
+        la inicial. Se verifica disponibilidad y capacidad del laboratorio. El usuario
+        solicitante se obtiene del JWT, no del cuerpo.
+  /api/v1/reservas/{idReserva}:
+    get:
+      tags:
+      - Reservas
+      operationId: obtenerReserva
+      summary: Consultar una reserva
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              example: *id001
+        '400':
+          description: Los parámetros o los datos de la solicitud no son válidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Los parámetros o los datos de la solicitud no son válidos.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '401':
+          description: Se requiere un token Bearer válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Se requiere un token Bearer válido.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '403':
+          description: No tiene permiso para acceder a esta reserva.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para acceder a esta reserva.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '404':
+          description: No se encontró el recurso solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No se encontró el recurso solicitado.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '500':
+          description: No se pudo procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+      parameters:
+      - name: idReserva
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+        example: 101
+    put:
+      tags:
+      - Reservas
+      operationId: actualizarReserva
+      summary: Actualizar una reserva
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              example: *id001
+        '400':
+          description: Los parámetros o los datos de la solicitud no son válidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Los parámetros o los datos de la solicitud no son válidos.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '401':
+          description: Se requiere un token Bearer válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Se requiere un token Bearer válido.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '403':
+          description: No tiene permiso para acceder a esta reserva.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para acceder a esta reserva.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '404':
+          description: No se encontró el recurso solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No se encontró el recurso solicitado.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '500':
+          description: No se pudo procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '409':
+          description: El horario se superpone con otra reserva o el estado impide
+            la operación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: CONFLICTO_RESERVA
+                mensaje: El horario se superpone con otra reserva o el estado impide
+                  la operación.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+      parameters:
+      - name: idReserva
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+        example: 101
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaSolicitud'
+            example: *id002
+      description: La hora final debe ser posterior a la inicial. Se verifica disponibilidad
+        y capacidad del laboratorio. El usuario solicitante se obtiene del JWT, no
+        del cuerpo. PUT sustituye los campos editables y conserva el identificador,
+        el propietario y el estado.
+    patch:
+      tags:
+      - Reservas
+      operationId: cancelarReserva
+      summary: Cancelar una reserva
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              example:
+                codLaboratorio: 1
+                idPeriodo: 1
+                idAsignatura: 12
+                idTipoReserva: 1
+                fechaReserva: '2026-12-04'
+                horaInicio: 08:00:00
+                horaFin: '10:00:00'
+                motivo: Práctica de Aplicaciones Distribuidas
+                numeroEstudiantes: 25
+                descripcion: Diseño y validación de contratos REST.
+                idReserva: 101
+                idUsuario: 7
+                estado: cancelada
+        '400':
+          description: Los parámetros o los datos de la solicitud no son válidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Los parámetros o los datos de la solicitud no son válidos.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '401':
+          description: Se requiere un token Bearer válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Se requiere un token Bearer válido.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '403':
+          description: No tiene permiso para acceder a esta reserva.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para acceder a esta reserva.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '404':
+          description: No se encontró el recurso solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No se encontró el recurso solicitado.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '500':
+          description: No se pudo procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+        '409':
+          description: El horario se superpone con otra reserva o el estado impide
+            la operación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: CONFLICTO_RESERVA
+                mensaje: El horario se superpone con otra reserva o el estado impide
+                  la operación.
+                ruta: /api/v1/reservas/101
+                fechaHora: '2026-12-01T15:00:00-05:00'
+      parameters:
+      - name: idReserva
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+        example: 101
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaCancelacion'
+            example:
+              estado: cancelada
+      description: Cambia el estado a cancelada sin borrar el historial. Repetir la
+        cancelación devuelve la misma reserva cancelada. La autorización y las transiciones
+        se comprobarán en la implementación.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ReservaSolicitud:
+      type: object
+      additionalProperties: false
+      required:
+      - codLaboratorio
+      - idPeriodo
+      - idAsignatura
+      - idTipoReserva
+      - fechaReserva
+      - horaInicio
+      - horaFin
+      - motivo
+      - numeroEstudiantes
+      properties:
+        codLaboratorio: &id003
+          type: integer
+          format: int32
+          minimum: 1
+        idPeriodo: &id004
+          type: integer
+          format: int32
+          minimum: 1
+        idAsignatura: &id005
+          type: integer
+          format: int32
+          minimum: 1
+        idTipoReserva: &id006
+          type: integer
+          format: int32
+          minimum: 1
+        fechaReserva: &id007
+          type: string
+          format: date
+        horaInicio: &id008
+          type: string
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$
+          example: 08:00:00
+        horaFin: &id009
+          type: string
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$
+          example: '10:00:00'
+        motivo: &id010
+          type: string
+          minLength: 1
+          maxLength: 250
+        numeroEstudiantes: &id011
+          type: integer
+          minimum: 1
+        descripcion: &id012
+          type: string
+          maxLength: 1000
+      example: *id002
+    Reserva:
+      type: object
+      additionalProperties: false
+      required:
+      - codLaboratorio
+      - idPeriodo
+      - idAsignatura
+      - idTipoReserva
+      - fechaReserva
+      - horaInicio
+      - horaFin
+      - motivo
+      - numeroEstudiantes
+      - descripcion
+      - idReserva
+      - idUsuario
+      - estado
+      properties:
+        codLaboratorio: *id003
+        idPeriodo: *id004
+        idAsignatura: *id005
+        idTipoReserva: *id006
+        fechaReserva: *id007
+        horaInicio: *id008
+        horaFin: *id009
+        motivo: *id010
+        numeroEstudiantes: *id011
+        descripcion: *id012
+        idReserva:
+          type: integer
+          format: int32
+          minimum: 1
+        idUsuario:
+          type: integer
+          format: int32
+          minimum: 1
+        estado:
+          type: string
+          enum:
+          - pendiente
+          - aprobada
+          - rechazada
+          - cancelada
+      example: *id001
+    ReservaCancelacion:
+      type: object
+      additionalProperties: false
+      required:
+      - estado
+      properties:
+        estado:
+          type: string
+          enum:
+          - cancelada
+      example:
+        estado: cancelada
+    PaginaReservas:
+      type: object
+      required:
+      - contenido
+      - pagina
+      - tamano
+      - totalElementos
+      - totalPaginas
+      properties:
+        contenido:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reserva'
+        pagina:
+          type: integer
+          minimum: 0
+        tamano:
+          type: integer
+          minimum: 1
+          maximum: 100
+        totalElementos:
+          type: integer
+          minimum: 0
+        totalPaginas:
+          type: integer
+          minimum: 0
+      example: *id013
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - codigo
+      - mensaje
+      - ruta
+      - fechaHora
+      properties:
+        codigo:
+          type: string
+        mensaje:
+          type: string
+        ruta:
+          type: string
+        fechaHora:
+          type: string
+          format: date-time

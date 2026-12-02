@@ -1,0 +1,1136 @@
+{
+  "info": {
+    "name": "CLAB - Reservas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Propuesta de cinco operaciones. Las respuestas guardadas son ejemplos del contrato, no ejecuciones del servicio."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Listar reservas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+      },
+      "response": [
+        {
+          "name": "200 - Operación completada.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"contenido\": [\n    {\n      \"codLaboratorio\": 1,\n      \"idPeriodo\": 1,\n      \"idAsignatura\": 12,\n      \"idTipoReserva\": 1,\n      \"fechaReserva\": \"2026-12-04\",\n      \"horaInicio\": \"08:00:00\",\n      \"horaFin\": \"10:00:00\",\n      \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n      \"numeroEstudiantes\": 25,\n      \"descripcion\": \"Diseño y validación de contratos REST.\",\n      \"idReserva\": 101,\n      \"idUsuario\": 7,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 0,\n  \"tamano\": 10,\n  \"totalElementos\": 1,\n  \"totalPaginas\": 1\n}"
+        },
+        {
+          "name": "400 - Los parámetros o los datos de la solicitud no son válidos.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los parámetros o los datos de la solicitud no son válidos.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "401 - Se requiere un token Bearer válido.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token Bearer válido.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "403 - No tiene permiso para acceder a esta reserva.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para acceder a esta reserva.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "404 - No se encontró el recurso solicitado.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No se encontró el recurso solicitado.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "500 - No se pudo procesar la solicitud.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas?pagina=0&tamano=10&codLaboratorio=1"
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Crear una reserva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reservas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 - Reserva creada.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/reservas/101"
+            }
+          ],
+          "body": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\",\n  \"idReserva\": 101,\n  \"idUsuario\": 7,\n  \"estado\": \"pendiente\"\n}"
+        },
+        {
+          "name": "400 - Los parámetros o los datos de la solicitud no son válidos.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los parámetros o los datos de la solicitud no son válidos.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "401 - Se requiere un token Bearer válido.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token Bearer válido.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "403 - No tiene permiso para acceder a esta reserva.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para acceder a esta reserva.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "404 - No se encontró el recurso solicitado.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No se encontró el recurso solicitado.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "500 - No se pudo procesar la solicitud.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "409 - El horario se superpone con otra reserva o el estado impide la operación.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"CONFLICTO_RESERVA\",\n  \"mensaje\": \"El horario se superpone con otra reserva o el estado impide la operación.\",\n  \"ruta\": \"/api/v1/reservas\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Consultar una reserva",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reservas/101"
+      },
+      "response": [
+        {
+          "name": "200 - Operación completada.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\",\n  \"idReserva\": 101,\n  \"idUsuario\": 7,\n  \"estado\": \"pendiente\"\n}"
+        },
+        {
+          "name": "400 - Los parámetros o los datos de la solicitud no son válidos.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los parámetros o los datos de la solicitud no son válidos.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "401 - Se requiere un token Bearer válido.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token Bearer válido.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "403 - No tiene permiso para acceder a esta reserva.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para acceder a esta reserva.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "404 - No se encontró el recurso solicitado.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No se encontró el recurso solicitado.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "500 - No se pudo procesar la solicitud.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101"
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Actualizar una reserva",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reservas/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 - Operación completada.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\",\n  \"idReserva\": 101,\n  \"idUsuario\": 7,\n  \"estado\": \"pendiente\"\n}"
+        },
+        {
+          "name": "400 - Los parámetros o los datos de la solicitud no son válidos.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los parámetros o los datos de la solicitud no son válidos.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "401 - Se requiere un token Bearer válido.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token Bearer válido.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "403 - No tiene permiso para acceder a esta reserva.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para acceder a esta reserva.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "404 - No se encontró el recurso solicitado.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No se encontró el recurso solicitado.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "500 - No se pudo procesar la solicitud.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "409 - El horario se superpone con otra reserva o el estado impide la operación.",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"CONFLICTO_RESERVA\",\n  \"mensaje\": \"El horario se superpone con otra reserva o el estado impide la operación.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancelar una reserva",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/reservas/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"cancelada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 - Operación completada.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codLaboratorio\": 1,\n  \"idPeriodo\": 1,\n  \"idAsignatura\": 12,\n  \"idTipoReserva\": 1,\n  \"fechaReserva\": \"2026-12-04\",\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"10:00:00\",\n  \"motivo\": \"Práctica de Aplicaciones Distribuidas\",\n  \"numeroEstudiantes\": 25,\n  \"descripcion\": \"Diseño y validación de contratos REST.\",\n  \"idReserva\": 101,\n  \"idUsuario\": 7,\n  \"estado\": \"cancelada\"\n}"
+        },
+        {
+          "name": "400 - Los parámetros o los datos de la solicitud no son válidos.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los parámetros o los datos de la solicitud no son válidos.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "401 - Se requiere un token Bearer válido.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token Bearer válido.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "403 - No tiene permiso para acceder a esta reserva.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para acceder a esta reserva.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "404 - No se encontró el recurso solicitado.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No se encontró el recurso solicitado.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "500 - No se pudo procesar la solicitud.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        },
+        {
+          "name": "409 - El horario se superpone con otra reserva o el estado impide la operación.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/reservas/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"CONFLICTO_RESERVA\",\n  \"mensaje\": \"El horario se superpone con otra reserva o el estado impide la operación.\",\n  \"ruta\": \"/api/v1/reservas/101\",\n  \"fechaHora\": \"2026-12-01T15:00:00-05:00\"\n}"
+        }
+      ]
+    }
+  ]
+}
